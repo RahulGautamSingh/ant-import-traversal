@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="macrodefs" xmlns:artifact="antlib:org.apache.maven.artifact.ant">
+
+    <!-- Dependencies here use properties defined in the parent build.xml -->
+    <macrodef name="declare-logging-classpath">
+        <sequential>
+            <artifact:dependencies
+                    filesetId="maven.logging.fileset"
+                    pathId="maven.logging.classpath">
+
+                <dependency groupId="org.slf4j"
+                            artifactId="slf4j-api"
+                            version="${slf4j.version}"
+                            scope="compile"/>
+
+                <dependency groupId="org.apache.commons"
+                            artifactId="commons-lang3"
+                            version="${commons.lang.version}"
+                            scope="compile"/>
+            </artifact:dependencies>
+        </sequential>
+    </macrodef>
+</project>
